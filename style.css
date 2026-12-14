@@ -85,7 +85,11 @@ h4 {
     transition: tranform 150ms;
 }
 
-
+.btn[disabled]:hover{
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
 
 
 
