@@ -6,10 +6,84 @@
 }
 
 body{
-    background: rgba(0, 102, 255, 0.2)
+    background: #2391eb
 }
+
+
 .app{
     background: #fff
     width: 90%;
     max-width: 600px;
 }
+
+h1 {
+   font-size: 5.4rem;
+   color: #1854b5;
+   margin-bottom: 0.5rem;
+}
+
+h2 {
+   font-size: 4.4rem;
+   color: #1854b5;
+   margin-bottom: 5rem;
+}
+
+h3 {
+   font-size: 3.4rem;
+   color: #1854b5;
+   margin-bottom: 5rem;
+}
+
+h4 {
+   font-size: 2.4rem;
+   color: #1854b5;
+   margin-bottom: 5rem;
+}
+
+.container {
+    width: 100vw;
+    height: 100vw;
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    max-width: 80rem;
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.flex-center {
+    justify-content:center;
+    align-items: center;
+}
+
+.justify-center{
+    justify-content:center;
+
+}
+
+.text-center{
+    text-align:center;
+}
+
+.hidden{
+    display: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
