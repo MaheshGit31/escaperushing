@@ -78,7 +78,12 @@ h4 {
     
 }
 
-
+.btn:hover{
+    cursor: pointer;
+    box-shadow: 0 0.4rem 1.4rem 0 #003bb9;
+    transform: translateY(-0.1rem);
+    transition: tranform 150ms;
+}
 
 
 
