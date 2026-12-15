@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Room 3</title>
+    <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+    <div class="container">
+        <div id="game" class="justify-center flex-column">
+            <h2 id="Question">Room 3: The final door to escape</h2>
+            <h4>You need to unreverse this word: "ysaEdItsaL"</h4>
+            <img class="image" src="arrowleft.jpg" alt="Left arrow" width="200" class="image" />
+            <h5 for="answer">write ur word here :p</h5>
+            <input id="answer" class="inputstyle" type="text" placeholder="uh your answer?" />
+            <button class="btn" id="submit-answer" type="button">submit</button>
+            <div id="quizresult" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const expectedAnswer = 'LastIdEasy';
+
+        const input = document.getElementById('answer');
+        const button = document.getElementById('submit-answer');
+        const result = document.getElementById('quizresult');
+
+        function checkAndRedirect() {
+            const value = input.value.trim().toLowerCase();
+            if (!value) {
+                result.textContent = 'Please enter an answer.';
+                return;
+            }
+            if (value === expectedAnswer.toLowerCase()) {
+                window.location.href = '/finisher.html';
+            } else {
+                
+                result.textContent = 'EEEHHH WRONG! Make sure every seperate words first letter is capitalized (no spaces)!!!';
+
+                input.focus();
+            }
+        }
+
+        
+        button.addEventListener('click', checkAndRedirect);
+
+        
+        input.addEventListener('keydown', function(ev) {
+            if (ev.key === 'Enter') {
+                ev.preventDefault();
+                checkAndRedirect();
+            }
+        });
+    })();
+    </script>
+</body>
+</html>
