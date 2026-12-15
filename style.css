@@ -6,40 +6,40 @@
 }
 
 body{
-    background: #2391eb
+    background: #193c58
 }
 
 h1 {
    font-size: 5.4rem;
-   color: #1854b5;
+   color: #f9ffd8;
    margin-bottom: 0.5rem;
 }
 
 h2 {
    font-size: 4.4rem;
-   color: #1854b5;
+   color: #93b6ee;
    margin-bottom: 5rem;
 }
 
 h3 {
    font-size: 3.4rem;
-   color: #1854b5;
+   color: #5575aa;
    margin-bottom: 5rem;
 }
 
 h4 {
    font-size: 2.4rem;
-   color: #1854b5;
+   color: #567ab3;
    margin-bottom: 5rem;
 }
 
 .container {
-    width: 100vw;
-    height: 100vw;
+    width: 100%;
+    min-height: 100svh;
     display: flex;
     justify-content:center;
     align-items: center;
-    max-width: 80rem;
+    max-width: none;
 }
 
 .flex-column {
