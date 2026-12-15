@@ -1,32 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Room 1</title>
+    <link rel="stylesheet" href="game.css" />
 </head>
-    <link rel="stylesheet" href="game.css">
 <body>
     <div class="container">
         <div id="game" class="justify-center flex-column">
-    <h2 id="Question">Room 1: The locked classroom</h2>
-    <h4>You need to decode the words: "TGSKYSOZNOJ20". The Key is "6"</h4>
-    <img src="Wheel.png" alt="Caesar Cipher wheel" width="200" class="image">
-    <label for="answer">Decoded word</label>
-    <input class="inputstyle" id="answer" type="text" placeholder="uh your answer?" class="inputstyle">
-    <button id="submit-answer">submit</button>
-    <div id="quizresult"></div>
-</style>
-
+            <h2 id="Question">Room 1: The locked classroom</h2>
+            <h4>You need to decode the words: "TGSKYSOZNOJ20". The Key is "6"</h4>
+            <img src="Wheel.png" alt="Caesar Cipher wheel" width="200" class="image" />
+            <label for="answer">Decoded word</label>
+            <input id="answer" class="inputstyle" type="text" placeholder="uh your answer?" />
+            <button id="submit-answer" type="button">submit</button>
+            <div id="quizresult" aria-live="polite"></div>
+        </div>
     </div>
 
     <script>
-        const Questions = [
-            [Question: "Room 1", answer: "NAMESMITHID20"]
-    ];
-    let currentQuestionIndex = 0;
-    let score = 0
-    </script>
+    (function() {
+        const expectedAnswer = 'NAMESMITHID20';
 
+        const input = document.getElementById('answer');
+        const button = document.getElementById('submit-answer');
+        const result = document.getElementById('quizresult');
+
+        function checkAndRedirect() {
+            const value = input.value.trim().toLowerCase();
+            if (!value) {
+                result.textContent = 'Please enter an answer.';
+                return;
+            }
+            if (value === expectedAnswer.toLowerCase()) {
+                // correct — navigate to the next room
+                window.location.href = '/room2.html';
+            } else {
+                
+                result.textContent = 'EEEHHH WRONG! Make sure everything is capital!!!';
+
+                input.focus();
+            }
+        }
+
+        
+        button.addEventListener('click', checkAndRedirect);
+
+        
+        input.addEventListener('keydown', function(ev) {
+            if (ev.key === 'Enter') {
+                ev.preventDefault();
+                checkAndRedirect();
+            }
+        });
+    })();
+    </script>
 </body>
 </html>
