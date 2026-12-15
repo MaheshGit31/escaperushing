@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Room 2</title>
+    <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+    <div class="container">
+        <div id="game" class="justify-center flex-column">
+            <h2 id="Question">Room 2: The locked classroom</h2>
+            <h4>You need to decode this from morse code: "- .... .. ... .. ... .- -. .. -..".</h4>
+            <img class="image" src="morsecode.png" alt="Morse Code Key" width="200" class="image" />
+            <h5 for="answer">write ur word here :p</h5>
+            <input id="answer" class="inputstyle" type="text" placeholder="uh your answer?" />
+            <button class="btn" id="submit-answer" type="button">submit</button>
+            <div id="quizresult" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const expectedAnswer = 'thisisanid';
+
+        const input = document.getElementById('answer');
+        const button = document.getElementById('submit-answer');
+        const result = document.getElementById('quizresult');
+
+        function checkAndRedirect() {
+            const value = input.value.trim().toLowerCase();
+            if (!value) {
+                result.textContent = 'Please enter an answer.';
+                return;
+            }
+            if (value === expectedAnswer.toLowerCase()) {
+                // correct — navigate to the next room
+                window.location.href = '/room2.html';
+            } else {
+                
+                result.textContent = 'EEEHHH WRONG! Make sure everything is lowercase (no spaces)!!!';
+
+                input.focus();
+            }
+        }
+
+        
+        button.addEventListener('click', checkAndRedirect);
+
+        
+        input.addEventListener('keydown', function(ev) {
+            if (ev.key === 'Enter') {
+                ev.preventDefault();
+                checkAndRedirect();
+            }
+        });
+    })();
+    </script>
+</body>
+</html>
